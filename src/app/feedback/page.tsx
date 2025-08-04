@@ -18,7 +18,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { submitFeedback, feedbackFormSchema, type FeedbackFormValues } from "./actions";
+import { submitFeedback } from "./actions";
+import { feedbackFormSchema, type FeedbackFormValues } from "./schema";
 
 export default function FeedbackPage() {
   const { toast } = useToast();
