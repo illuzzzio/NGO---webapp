@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -8,10 +9,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 
-const presetAmounts = [25, 50, 100, 250];
+const presetAmounts = [500, 1000, 2500, 5000];
 
 export default function DonatePage() {
-  const [amount, setAmount] = useState<number | string>(50);
+  const [amount, setAmount] = useState<number | string>(1000);
   const { toast } = useToast();
 
   const handleDonate = () => {
@@ -25,7 +26,7 @@ export default function DonatePage() {
     }
     toast({
       title: "Thank You!",
-      description: `Your donation of $${amount} is greatly appreciated. We are redirecting you to our secure payment partner.`,
+      description: `Your donation of ₹${amount} is greatly appreciated. We are redirecting you to our secure payment partner.`,
     });
   };
 
@@ -44,7 +45,7 @@ export default function DonatePage() {
             <CardTitle className="font-headline text-4xl">Make a Difference</CardTitle>
             <CardDescription className="font-body text-lg">
                 Your generosity helps us provide food, shelter, and medical care to dogs in need.
-                Every dollar counts!
+                Every rupee counts!
             </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -56,12 +57,12 @@ export default function DonatePage() {
                     className="py-6 text-lg font-bold"
                     onClick={() => setAmount(preset)}
                 >
-                    ${preset}
+                    ₹{preset}
                 </Button>
                 ))}
             </div>
             <div className="flex items-center gap-4">
-                <span className="text-2xl font-bold">$</span>
+                <span className="text-2xl font-bold">₹</span>
                 <Input
                 type="number"
                 value={amount}
