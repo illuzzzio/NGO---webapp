@@ -11,6 +11,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
   { href: "/dogs", label: "Our Dogs" },
   { href: "/donate", label: "Donate" },
   { href: "/feedback", label: "Feedback" },
