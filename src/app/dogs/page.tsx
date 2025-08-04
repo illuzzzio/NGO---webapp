@@ -3,15 +3,6 @@
 import { dogs } from "@/lib/dogs";
 import { DogCard } from "@/components/dog-card";
 import { motion } from "framer-motion";
-import type { Metadata } from 'next';
-
-// Note: Metadata export is for static analysis and might not be fully effective
-// in a client component. It's often better to handle dynamic titles in layout.tsx
-// or via a different mechanism if needed. For this case, we will keep it as is.
-export const metadata: Metadata = {
-  title: 'Our Dogs',
-  description: 'Meet the wonderful dogs waiting for their forever homes at Pawsitive Sanctuary.',
-};
 
 const staggerContainer = {
   hidden: { opacity: 0 },
