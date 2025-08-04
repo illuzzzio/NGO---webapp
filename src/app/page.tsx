@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DogCard } from "@/components/dog-card";
 import { dogs } from "@/lib/dogs";
+import { AnimatedDog } from "@/components/animated-dog";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -102,7 +104,7 @@ export default function Home() {
               <motion.div className="flex flex-col items-center text-center p-4" variants={fadeInUp}>
                 <Bone className="w-12 h-12 mb-4 text-primary" />
                 <h3 className="font-headline text-xl font-bold">Rehabilitate</h3>
-                <p className="font-body text-muted-foreground">Providing care, training, and love.</p>
+                <p className="font-body text-muted-foreground">Providing care, a training, and love.</p>
               </motion.div>
               <motion.div className="flex flex-col items-center text-center p-4" variants={fadeInUp}>
                 <HomeIcon className="w-12 h-12 mb-4 text-primary" />
@@ -200,6 +202,7 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+      <AnimatedDog />
     </div>
   );
 }
