@@ -13,21 +13,18 @@ export function AnimatedDog() {
     // Wait 3 seconds before starting
     await new Promise(resolve => setTimeout(resolve, 3000));
     
-    // Slide in
-    await controls.start({ x: 0, y: 0, opacity: 1, transition: { duration: 0.7, ease: "easeOut" } });
+    // Animate across the screen
+    await controls.start({
+        x: '100vw', 
+        opacity: [0, 1, 1, 0],
+        y: [20, 0, 20],
+        transition: { 
+            x: { duration: 8, ease: 'linear' },
+            opacity: { duration: 8, times: [0, 0.1, 0.9, 1] },
+            y: { duration: 1.5, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+        }
+    });
 
-    // "Bark" animation - quick scale up and down, repeated 3 times
-    for (let i = 0; i < 3; i++) {
-        await controls.start({ scale: 1.1, transition: { duration: 0.1 } });
-        await controls.start({ scale: 1, transition: { duration: 0.1 } });
-        await new Promise(resolve => setTimeout(resolve, 150)); // pause between barks
-    }
-    
-    // Wait a moment
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    // Slide out
-    await controls.start({ y: 200, opacity: 0, transition: { duration: 0.7, ease: "easeIn" } });
     setIsVisible(false);
   };
 
@@ -41,8 +38,8 @@ export function AnimatedDog() {
   
   return (
     <motion.div
-      className="fixed bottom-0 right-5 z-50"
-      initial={{ x: 200, y: 200, opacity: 0 }}
+      className="fixed top-5 left-0 z-50"
+      style={{ x: '-150px' }} // Start off-screen
       animate={controls}
     >
         <Image
