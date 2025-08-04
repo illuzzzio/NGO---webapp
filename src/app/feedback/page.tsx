@@ -1,15 +1,14 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { motion } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -19,24 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-
-const feedbackFormSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email address."),
-  message: z.string().min(10, "Message must be at least 10 characters long."),
-});
-
-type FeedbackFormValues = z.infer<typeof feedbackFormSchema>;
-
-async function submitFeedback(data: FeedbackFormValues) {
-  "use server";
-  // Here you would typically send the data to your backend, an email service, or a database.
-  // For this demo, we'll just log it to the console.
-  console.log("Feedback received:", data);
-  // Simulate a delay
-  await new Promise(resolve => setTimeout(resolve, 1000));
-  return { success: true, message: "Thank you for your feedback!" };
-}
+import { submitFeedback, feedbackFormSchema, type FeedbackFormValues } from "./actions";
 
 export default function FeedbackPage() {
   const { toast } = useToast();
