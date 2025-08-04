@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DogCard } from "@/components/dog-card";
 import { dogs } from "@/lib/dogs";
-import { AnimatedDog } from "@/components/animated-dog";
+import { AnimatedPaw } from "@/components/animated-paw";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -266,7 +266,7 @@ export default function Home() {
         </div>
       </section>
 
-      <AnimatedDog />
+      <AnimatedPaw />
     </div>
   );
 }
