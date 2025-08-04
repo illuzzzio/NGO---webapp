@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import { motion, useAnimationControls } from 'framer-motion';
 
 export function AnimatedDog() {
@@ -19,8 +18,8 @@ export function AnimatedDog() {
         opacity: [0, 1, 1, 0],
         y: [20, 0, 20],
         transition: { 
-            x: { duration: 8, ease: 'linear' },
-            opacity: { duration: 8, times: [0, 0.1, 0.9, 1] },
+            x: { duration: 10, ease: 'linear' },
+            opacity: { duration: 10, times: [0, 0.1, 0.9, 1] },
             y: { duration: 1.5, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
         }
     });
@@ -30,7 +29,7 @@ export function AnimatedDog() {
 
   useEffect(() => {
     sequence();
-  }, []);
+  }, [controls]);
 
   if (!isVisible) {
     return null;
@@ -42,13 +41,23 @@ export function AnimatedDog() {
       style={{ x: '-150px' }} // Start off-screen
       animate={controls}
     >
-        <Image
-          src="https://placehold.co/150x150.png"
-          alt="Animated happy dog"
-          data-ai-hint="happy dog"
-          width={150}
-          height={150}
-        />
+      <svg 
+        xmlns="http://www.w3.org/2000/svg" 
+        width="150" 
+        height="150" 
+        viewBox="0 0 24 24" 
+        fill="none" 
+        stroke="currentColor" 
+        strokeWidth="2" 
+        strokeLinecap="round" 
+        strokeLinejoin="round" 
+        className="drop-shadow-lg"
+      >
+        <path d="M12.48 5.45a.5.5 0 0 0-.48-.55c-.22.02-.43.12-.59.28L8.66 8H6a2 2 0 0 0-2 2v3.31A7.12 7.12 0 0 0 4.16 19c.4.63 1.22 1 2.34 1h.32a.5.5 0 0 0 .5-.5V13a1 1 0 0 1 1-1h1.52a2 2 0 0 1 1.83 1.15l.59 1.18a1 1 0 0 0 1.73.04L16 12h3a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.34" fill="hsl(var(--primary))" />
+        <path d="M12.48 5.45a.5.5 0 0 0-.48-.55c-.22.02-.43.12-.59.28L8.66 8H6a2 2 0 0 0-2 2v3.31A7.12 7.12 0 0 0 4.16 19c.4.63 1.22 1 2.34 1h.32a.5.5 0 0 0 .5-.5V13a1 1 0 0 1 1-1h1.52a2 2 0 0 1 1.83 1.15l.59 1.18a1 1 0 0 0 1.73.04L16 12h3a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.34" stroke="hsl(var(--foreground))" />
+        <path d="M9 13v7" stroke="hsl(var(--foreground))" />
+        <path d="M14 13v7" stroke="hsl(var(--foreground))" />
+      </svg>
     </motion.div>
   );
 }
