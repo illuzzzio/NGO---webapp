@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Heart, Home as HomeIcon, Bone } from "lucide-react";
+import { ArrowRight, Heart, Home as HomeIcon, Bone, MapPin, Phone, Mail } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -202,6 +202,70 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      <section id="location" className="w-full py-16 md:py-24">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center space-y-4 mb-12">
+            <h2 className="font-headline text-4xl font-bold tracking-tight">Visit Our Sanctuary</h2>
+            <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
+              We welcome visitors who are interested in adopting, volunteering, or simply meeting our wonderful dogs. Find us at the location below.
+            </p>
+          </div>
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-5 gap-10 items-center"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={staggerContainer}
+          >
+            <motion.div 
+              variants={fadeInLeft} 
+              className="md:col-span-3 h-full min-h-[400px] rounded-lg overflow-hidden shadow-lg"
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.996191310185!2d77.21773951508249!3d28.63000788241858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd3f0d5a0c3b%3A0x8d7d9d7c3d2e0f!2sConnaught%20Place!5e0!3m2!1sen!2sin!4v1678886 Connaught%20Place"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={false}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </motion.div>
+            <motion.div variants={fadeInRight} className="md:col-span-2">
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="font-headline text-2xl">Contact & Visit</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 font-body">
+                  <div className="flex items-start gap-4">
+                    <MapPin className="w-6 h-6 text-primary mt-1" />
+                    <div>
+                      <h4 className="font-bold">Address</h4>
+                      <p className="text-muted-foreground">123 Pawsitive Lane, Connaught Place, New Delhi, Delhi 110001, India</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <Phone className="w-6 h-6 text-primary mt-1" />
+                    <div>
+                      <h4 className="font-bold">Phone</h4>
+                      <p className="text-muted-foreground">+91 98765 43210</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <Mail className="w-6 h-6 text-primary mt-1" />
+                    <div>
+                      <h4 className="font-bold">Email</h4>
+                      <p className="text-muted-foreground">contact@pawsitivesanctuary.org</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       <AnimatedDog />
     </div>
   );
