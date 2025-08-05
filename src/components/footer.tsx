@@ -11,7 +11,7 @@ export function Footer() {
           <div className="flex flex-col items-start">
             <Link href="/" className="flex items-center space-x-2 mb-4">
               <PawPrint className="h-8 w-8 text-primary" />
-              <span className="font-bold font-headline text-2xl">Pawsitive Sanctuary</span>
+              <span className="font-bold font-headline text-2xl">Raksana Anathashvan Foundation</span>
             </Link>
             <p className="text-muted-foreground font-body">Giving every dog a second chance.</p>
           </div>
@@ -42,7 +42,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t pt-4 text-center text-muted-foreground font-body">
-          <p>&copy; {year} Pawsitive Sanctuary. All Rights Reserved.</p>
+          <p>&copy; {year} Raksana Anathashvan Foundation. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

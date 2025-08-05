@@ -93,7 +93,7 @@ export default function AboutPage() {
         <h1 className="font-headline text-5xl font-bold tracking-tight">Our Dedicated Team</h1>
         <p className="font-body text-lg text-muted-foreground max-w-3xl mx-auto">
           We are a group of passionate individuals committed to animal welfare. Our team's collective
-          effort is the heartbeat of Pawsitive Sanctuary, driving our mission to rescue and re-home
+          effort is the heartbeat of Raksana Anathashvan Foundation, driving our mission to rescue and re-home
           dogs in need.
         </p>
       </motion.div>

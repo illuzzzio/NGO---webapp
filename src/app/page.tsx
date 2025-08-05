@@ -58,10 +58,10 @@ export default function Home() {
           transition={{ duration: 1, delay: 0.3, ease: 'easeOut' }}
         >
           <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight">
-            Find Your Pawsitive Companion
+            Find Your Companion
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl font-body">
-            Welcome to Pawsitive Sanctuary, where every wagging tail tells a story of hope and love.
+            Welcome to Raksana Anathashvan Foundation, where every wagging tail tells a story of hope and love.
           </p>
           <div className="mt-8 flex justify-center gap-4">
             <Button asChild size="lg" className="font-bold">
@@ -86,7 +86,7 @@ export default function Home() {
             >
               <h2 className="font-headline text-4xl font-bold tracking-tight">Our Mission: A Lifeline for Dogs in Need</h2>
               <p className="font-body text-lg text-muted-foreground">
-                Pawsitive Sanctuary is built on a foundation of compassion. Our mission is to rescue, rehabilitate, and re-home dogs, providing them with a safe haven and a second chance at a happy life. We believe every dog deserves to be cherished.
+                Raksana Anathashvan Foundation is built on a foundation of compassion. Our mission is to rescue, rehabilitate, and re-home dogs, providing them with a safe haven and a second chance at a happy life. We believe every dog deserves to be cherished.
               </p>
             </motion.div>
             <motion.div 
@@ -256,7 +256,7 @@ export default function Home() {
                     <Mail className="w-6 h-6 text-primary mt-1" />
                     <div>
                       <h4 className="font-bold">Email</h4>
-                      <p className="text-muted-foreground">contact@pawsitivesanctuary.org</p>
+                      <p className="text-muted-foreground">contact@rakshanafoundation.org</p>
                     </div>
                   </div>
                 </CardContent>

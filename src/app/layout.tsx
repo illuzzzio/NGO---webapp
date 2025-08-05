@@ -9,8 +9,8 @@ import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Pawsitive Sanctuary',
-    template: `%s | Pawsitive Sanctuary`,
+    default: 'Raksana Anathashvan Foundation',
+    template: `%s | Raksana Anathashvan Foundation`,
   },
   description: 'A loving home for every dog. We are dedicated to rescuing, rehabilitating, and rehoming dogs in need.',
   icons: {
