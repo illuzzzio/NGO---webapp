@@ -14,6 +14,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/dogs", label: "Our Dogs" },
+  { href: "/improvements", label: "Improvements" },
   { href: "/donate", label: "Donate" },
   { href: "/feedback", label: "Feedback" },
 ];
@@ -53,9 +54,9 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left">
-                <SheetHeader className="sr-only">
-                    <SheetTitle>Mobile Menu</SheetTitle>
-                    <SheetDescription>
+                <SheetHeader>
+                    <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                    <SheetDescription className="sr-only">
                         Navigation links for Raksana Anathashvan Foundation.
                     </SheetDescription>
                 </SheetHeader>
