@@ -10,24 +10,22 @@ export function AnimatedPaw() {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    let isMounted = true;
     const sequence = async () => {
-      // Wait a short moment before starting
       await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // Animate across the screen quickly
+      if (!isMounted) return;
       await controls.start({
-          x: '100vw', 
-          opacity: [0, 1, 1, 0],
-          transition: { 
-              x: { duration: 3, ease: 'linear' },
-              opacity: { duration: 3, times: [0, 0.1, 0.9, 1] },
-          }
+        x: '100vw',
+        opacity: [0, 1, 1, 0],
+        transition: {
+          x: { duration: 3, ease: 'linear' },
+          opacity: { duration: 3, times: [0, 0.1, 0.9, 1] },
+        }
       });
-
-      setIsVisible(false);
+      if (isMounted) setIsVisible(false);
     };
-
     sequence();
+    return () => { isMounted = false; };
   }, [controls]);
 
   if (!isVisible) {

@@ -44,10 +44,11 @@ export default function Home() {
     <div className="flex flex-col min-h-dvh">
       <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white">
         <Image
-          src="https://placehold.co/1600x900.png"
+          src="/home dog.jpg"
           alt="Happy dog running in a field"
           data-ai-hint="happy dog"
           fill
+          sizes="100vw"
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/50" />
@@ -220,16 +221,25 @@ export default function Home() {
           >
             <motion.div 
               variants={fadeInLeft} 
-              className="md:col-span-3 h-full min-h-[400px] rounded-lg overflow-hidden shadow-lg"
+              className="md:col-span-3 h-full min-h-[400px] rounded-lg overflow-hidden shadow-lg cursor-pointer"
+              onClick={() => {
+                window.open('https://www.google.com/maps/place/TEACHERS+COLONY+BAMNI,+BALLARPUR,+BEHIND+BALAJI+HIGH+SCHOOL+BAMNI+BALLARPU,+CHANDRAPUR,+442701,+MAHARASHTRA,+INDIA', '_blank');
+              }}
+              role="button"
+              tabIndex={0}
+              onKeyPress={e => { if (e.key === 'Enter' || e.key === ' ') {
+                window.open('https://www.google.com/maps/place/TEACHERS+COLONY+BAMNI,+BALLARPUR,+BEHIND+BALAJI+HIGH+SCHOOL+BAMNI+BALLARPU,+CHANDRAPUR,+442701,+MAHARASHTRA,+INDIA', '_blank');
+              }}}
             >
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.996191310185!2d77.21773951508249!3d28.63000788241858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd3f0d5a0c3b%3A0x8d7d9d7c3d2e0f!2sConnaught%20Place!5e0!3m2!1sen!2sin!4v1678886 Connaught%20Place"
                 width="100%"
                 height="100%"
-                style={{ border: 0 }}
+                style={{ border: 0, pointerEvents: 'none' }}
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                title="Sanctuary Location Map"
               ></iframe>
             </motion.div>
             <motion.div variants={fadeInRight} className="md:col-span-2">
@@ -242,21 +252,21 @@ export default function Home() {
                     <MapPin className="w-6 h-6 text-primary mt-1" />
                     <div>
                       <h4 className="font-bold">Address</h4>
-                      <p className="text-muted-foreground">123 Pawsitive Lane, Connaught Place, New Delhi, Delhi 110001, India</p>
+                      <p className="text-muted-foreground">TEACHERS COLONY BAMNI, BALLARPUR, BEHIND BALAJI HIGH SCHOOL BAMNI BALLARPU, CHANDRAPUR, 442701, MAHARASHTRA, INDIA</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
                     <Phone className="w-6 h-6 text-primary mt-1" />
                     <div>
                       <h4 className="font-bold">Phone</h4>
-                      <p className="text-muted-foreground">+91 98765 43210</p>
+                      <p className="text-muted-foreground">+91 9022317695</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
                     <Mail className="w-6 h-6 text-primary mt-1" />
                     <div>
                       <h4 className="font-bold">Email</h4>
-                      <p className="text-muted-foreground">contact@rakshanafoundation.org</p>
+                      <p className="text-muted-foreground">raksanaanathashvanfoundation@gmail.com</p>
                     </div>
                   </div>
                 </CardContent>
